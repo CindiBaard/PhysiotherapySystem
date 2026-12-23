@@ -1,0 +1,7 @@
+streamlit
+pandas
+st-gsheets-connection
+fpdf2
+Pillow
+google-api-python-client
+google-auth
