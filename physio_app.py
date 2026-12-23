@@ -12,9 +12,6 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload
 from streamlit_gsheets import GSheetsConnection
 
-print("client_id:", creds.client_id)
-print("client_secret:", creds.client_secret)
-print("refresh_token:", creds.refresh_token)
 
 # ─────────────────────────────────────────────
 # CONFIG & AUTH
