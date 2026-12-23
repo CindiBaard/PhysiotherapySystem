@@ -12,6 +12,17 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload
 from streamlit_gsheets import GSheetsConnection
 
+from google_auth_oauthlib.flow import InstalledAppFlow
+
+SCOPES = ["https://www.googleapis.com/auth/drive.file"]
+
+flow = InstalledAppFlow.from_client_secrets_file("client_secret.json", SCOPES)
+creds = flow.run_local_server(port=0)
+
+print("client_id:", creds.client_id)
+print("client_secret:", creds.client_secret)
+print("refresh_token:", creds.refresh_token)
+
 # ─────────────────────────────────────────────
 # CONFIG & AUTH
 # ─────────────────────────────────────────────
