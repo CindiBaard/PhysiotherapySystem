@@ -12,11 +12,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload
 from streamlit_gsheets import GSheetsConnection
 
-from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/drive.file"]
-
-flow = InstalledAppFlow.from_client_secrets_file("client_secret.json", SCOPES)
 creds = flow.run_local_server(port=0)
 
 print("client_id:", creds.client_id)
@@ -68,16 +64,19 @@ def append_row(tab_name: str, columns: list, row_dict: dict):
     conn.update(worksheet=tab_name, data=new_df)
 
 
-# ─────────────────────────────────────────────
 # GOOGLE DRIVE UPLOAD HELPER
 # ─────────────────────────────────────────────
 def get_drive_service():
-    creds_info = dict(st.secrets["connections"]["gsheets"])
-    creds = service_account.Credentials.from_service_account_info(
-        creds_info,
+    cfg = st.secrets["gdrive_oauth"]
+    creds = Credentials(
+        token=None,
+        refresh_token=cfg["refresh_token"],
+        token_uri=cfg.get("token_uri", "https://oauth2.googleapis.com/token"),
+        client_id=cfg["client_id"],
+        client_secret=cfg["client_secret"],
         scopes=["https://www.googleapis.com/auth/drive.file"],
     )
-    return build("drive", "v3", credentials=creds)
+    return build("drive", "v3", credentials=creds, cache_discovery=False)
 
 
 def get_or_create_patient_folder(service, parent_folder_id: str, patient_id: str) -> str:
