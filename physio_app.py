@@ -1,3 +1,4 @@
+from google.oauth2.credentials import Credentials
 import io
 import smtplib
 import uuid
